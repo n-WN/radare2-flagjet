@@ -40,9 +40,9 @@ typedef struct r_flag_item_meta_t {
 typedef struct r_flag_item_t {
 	ut32 id;        /* unique identifier, maybe use ut64? */
 	bool demangled; /* real name from demangling? */
-	bool name_pooled; /* true if name is owned by RFlag.names */
-	bool realname_pooled; /* true if realname is owned by RFlag.names */
-	bool rawname_pooled; /* true if rawname is owned by RFlag.names */
+	bool name_pooled; /* true if name is owned by the RFlag name arena */
+	bool realname_pooled; /* true if realname is owned by the RFlag name arena */
+	bool rawname_pooled; /* true if rawname is owned by the RFlag name arena */
 	char *name;     /* unique name, escaped to avoid issues with r2 shell */
 	char *realname; /* real demangled, display name, without any escaping */
 	char *rawname; /* real name, without any escaping */
@@ -66,7 +66,7 @@ typedef struct r_flag_t {
 	RList *zones;
 	ut64 mask;
 	RThreadLock *lock;
-	RArena *names; /* bump pool for flag name strings */
+	void *priv; /* private: libr/flag/flag.c only */
 } RFlag;
 
 /* compile time dependency */
@@ -136,6 +136,8 @@ R_API RFlagItem *r_flag_set_next(RFlag *fo, const char *name, ut64 addr, ut32 si
 R_API void r_flag_item_free(RFlagItem *item);
 R_API RFlagItem *r_flag_item_clone(RFlagItem *item);
 
+/* Move an item to a flag space. NULL selects the global space. */
+R_API bool r_flag_item_set_space(RFlag *f, RFlagItem *item, RSpace *R_NULLABLE space);
 R_API const char *r_flag_item_set_type(RFlag *f, RFlagItem *fi, const char * R_NULLABLE type);
 R_API const char *r_flag_item_set_alias(RFlag *f, RFlagItem *item, const char * R_NULLABLE alias);
 R_API const char *r_flag_item_set_comment(RFlag *f, RFlagItem *fi, const char * R_NULLABLE comment);

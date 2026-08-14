@@ -1411,7 +1411,7 @@ static void cmd_flag_spaces(RCore *core, const char *input) {
 			}
 			RFlagItem *f = r_flag_get_in (core->flags, off);
 			if (f) {
-				f->space = r_flag_space_cur (core->flags);
+				r_flag_item_set_space (core->flags, f, r_flag_space_cur (core->flags));
 			} else {
 				R_LOG_ERROR ("Cannot find any flag at 0x%"PFMT64x, off);
 			}

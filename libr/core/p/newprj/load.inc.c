@@ -201,7 +201,8 @@ static void rprj_flag_load(RPrjCursor *cur, int mode, ut64 next_entry) {
 				continue;
 			}
 			// override autospace's prefix match with what the file encoded
-			fi->space = fe.space? r_flag_space_get (core->flags, fe.space): NULL;
+			r_flag_item_set_space (core->flags, fi,
+				fe.space? r_flag_space_get (core->flags, fe.space): NULL);
 			fi->demangled = (flag.extras & RPRJ_FLAG_DEMANGLED);
 			if (fe.realname) {
 				r_flag_item_set_realname (core->flags, fi, fe.realname);
