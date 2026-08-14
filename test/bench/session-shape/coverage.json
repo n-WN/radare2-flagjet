@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "families": {
+    "tooling": [
+      "load-info"
+    ],
+    "load_info": [
+      "load-info",
+      "rabin-info",
+      "strings-rabin",
+      "relocs-off",
+      "relocs-on"
+    ],
+    "io_maps": [
+      "load-info"
+    ],
+    "expression_help": [
+      "load-info",
+      "plugins-projects"
+    ],
+    "plugins_projects": [
+      "plugins-projects"
+    ],
+    "strings": [
+      "strings-r2",
+      "strings-rabin"
+    ],
+    "memory": [
+      "memory"
+    ],
+    "search": [
+      "search"
+    ],
+    "disassembly": [
+      "disassembly",
+      "raw-arch-map",
+      "target-functions",
+      "input-script"
+    ],
+    "architecture_map_config": [
+      "raw-arch-map"
+    ],
+    "global_analysis": [
+      "analysis-aa",
+      "analysis-aa-no-vars",
+      "analysis-aaa",
+      "analysis-aaaa",
+      "analysis-cli-A",
+      "xrefs-batched",
+      "xrefs-fresh",
+      "parallel-analysis-4"
+    ],
+    "functions": [
+      "analysis-aa",
+      "target-functions",
+      "input-script"
+    ],
+    "analysis_output_config": [
+      "analysis-aa-no-vars",
+      "config-matrix"
+    ],
+    "xrefs": [
+      "xrefs-batched",
+      "xrefs-fresh",
+      "input-script"
+    ],
+    "batch_script": [
+      "xrefs-batched",
+      "input-script"
+    ],
+    "fresh_process_loop": [
+      "xrefs-fresh"
+    ],
+    "cache_reloc_config": [
+      "relocs-off",
+      "relocs-on",
+      "config-matrix"
+    ],
+    "concurrency": [
+      "parallel-analysis-4",
+      "parallel-pdg-4"
+    ],
+    "decompile": [
+      "decompile-pdg",
+      "decompile-pdd",
+      "parallel-pdg-4"
+    ],
+    "process_observation": [
+      "harness wait4, optional ps monitor, sample(1), or perf record"
+    ]
+  },
+  "negative_space": [
+    "No r2 debugger mode was observed.",
+    "No write mode was observed.",
+    "No rap, HTTP, r2pipe, or long-lived interactive server was observed.",
+    "No rasm2, ragg2, rahash2, or rarun2 payload was observed."
+  ]
+}
