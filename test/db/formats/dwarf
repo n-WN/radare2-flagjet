@@ -35,6 +35,40 @@ int overridden (int x);
 EOF
 RUN
 
+NAME="DWARF mismatch preserves registered type and stable name"
+FILE=bins/elf/dwarf3_cpp.elf
+ARGS=-e bin.dbginfo=false -e asm.dwarf=false
+CMDS=<<EOF
+t- fly
+e bin.dbginfo=true
+iddi
+aaa
+tf- fly
+k anal/types/fly=func
+k anal/types/func.fly.ret=FutureType *
+k anal/types/func.fly.args=0
+k anal/types/func.fly.cc=cdecl
+k anal/types/func.fly=
+iddi
+aaa
+k anal/dwarf/fcn.fly.typed_name
+k anal/types/fcnlink.0000137a~?
+afs @ 0x137a
+iddi
+k anal/dwarf/fcn.fly.typed_name
+k anal/types/func.fly.ret
+k anal/types/*~^fly_137a~?
+EOF
+EXPECT=<<EOF
+fly
+0
+FutureType * fly ();
+fly
+FutureType *
+0
+EOF
+RUN
+
 NAME=test dwarf2
 FILE=bins/elf/dwarf/hello-dwarf2
 CMDS=<<EOF
