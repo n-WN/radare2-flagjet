@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "families": {
     "tooling": [
       "load-info"
@@ -7,7 +7,10 @@
     "load_info": [
       "load-info",
       "rabin-info",
+      "symbols-rabin-fresh-3",
+      "symbols-rabin-once",
       "strings-rabin",
+      "strings-global-rabin",
       "relocs-off",
       "relocs-on"
     ],
@@ -18,24 +21,50 @@
       "load-info",
       "plugins-projects"
     ],
+    "fresh_process_loop": [
+      "symbols-rabin-fresh-3",
+      "strings-filter-fresh",
+      "xrefs-fresh",
+      "decompile-pdg-fresh-3"
+    ],
+    "batch_script": [
+      "symbols-rabin-once",
+      "strings-filter-batched",
+      "xrefs-batched",
+      "input-script",
+      "decompile-pdg-batched-3"
+    ],
     "plugins_projects": [
       "plugins-projects"
     ],
     "strings": [
       "strings-r2",
-      "strings-rabin"
+      "strings-rabin",
+      "strings-filter-fresh",
+      "strings-filter-batched",
+      "strings-global-r2",
+      "strings-global-rabin"
     ],
     "memory": [
       "memory"
     ],
     "search": [
-      "search"
+      "search",
+      "search-marker-wide",
+      "search-marker-bounded"
+    ],
+    "analysis_output_config": [
+      "search-marker-bounded",
+      "analysis-aa-no-vars",
+      "config-matrix"
     ],
     "disassembly": [
       "disassembly",
       "raw-arch-map",
       "target-functions",
-      "input-script"
+      "input-script",
+      "flag-sparse-nearest",
+      "flag-dense-nearest"
     ],
     "architecture_map_config": [
       "raw-arch-map"
@@ -55,21 +84,10 @@
       "target-functions",
       "input-script"
     ],
-    "analysis_output_config": [
-      "analysis-aa-no-vars",
-      "config-matrix"
-    ],
     "xrefs": [
       "xrefs-batched",
       "xrefs-fresh",
       "input-script"
-    ],
-    "batch_script": [
-      "xrefs-batched",
-      "input-script"
-    ],
-    "fresh_process_loop": [
-      "xrefs-fresh"
     ],
     "cache_reloc_config": [
       "relocs-off",
@@ -83,16 +101,91 @@
     "decompile": [
       "decompile-pdg",
       "decompile-pdd",
-      "parallel-pdg-4"
+      "parallel-pdg-4",
+      "decompile-pdg-fresh-3",
+      "decompile-pdg-batched-3"
+    ],
+    "flag_cache": [
+      "flag-sparse-nearest",
+      "flag-dense-nearest",
+      "flag-mutation-churn",
+      "flag-space-move-invalidation",
+      "flag-space-isolation"
+    ],
+    "mutation": [
+      "flag-mutation-churn"
+    ],
+    "invalidation": [
+      "flag-space-move-invalidation",
+      "flag-space-isolation"
     ],
     "process_observation": [
       "harness wait4, optional ps monitor, sample(1), or perf record"
     ]
   },
+  "workflow_pairs": [
+    {
+      "name": "xref-process-amortization",
+      "inefficient": "xrefs-fresh",
+      "improved": "xrefs-batched",
+      "intent": "Reuse one analyzed process for independent xref queries.",
+      "equivalent_stdout": true
+    },
+    {
+      "name": "string-filter-process-amortization",
+      "inefficient": "strings-filter-fresh",
+      "improved": "strings-filter-batched",
+      "intent": "Reuse one loaded process for repeated filtered string queries.",
+      "equivalent_stdout": true
+    },
+    {
+      "name": "analysis-vars-policy",
+      "inefficient": "analysis-aa",
+      "improved": "analysis-aa-no-vars",
+      "intent": "Disable variable recovery only when the requested result is a function count or xrefs.",
+      "equivalent_stdout": true
+    },
+    {
+      "name": "marker-search-scope",
+      "inefficient": "search-marker-wide",
+      "improved": "search-marker-bounded",
+      "intent": "Constrain a marker search to binary sections and one hit; duplicate map hits are intentionally removed.",
+      "equivalent_stdout": false
+    },
+    {
+      "name": "string-inventory-route",
+      "inefficient": "strings-global-r2",
+      "improved": "strings-global-rabin",
+      "intent": "Use the narrower metadata tool when only a raw string inventory is required.",
+      "equivalent_stdout": false
+    },
+    {
+      "name": "duplicate-symbol-inventory",
+      "inefficient": "symbols-rabin-fresh-3",
+      "improved": "symbols-rabin-once",
+      "intent": "Read the symbol table once when one inventory can serve several lookups.",
+      "equivalent_stdout": false
+    },
+    {
+      "name": "duplicate-analysis-fanout",
+      "inefficient": "parallel-analysis-4",
+      "improved": "analysis-aa-no-vars",
+      "intent": "Avoid four duplicate whole-binary analyses when one result is sufficient.",
+      "equivalent_stdout": false
+    },
+    {
+      "name": "decompiler-process-amortization",
+      "inefficient": "decompile-pdg-fresh-3",
+      "improved": "decompile-pdg-batched-3",
+      "intent": "Reuse one plugin process for three independent decompilations.",
+      "equivalent_stdout": true
+    }
+  ],
   "negative_space": [
     "No r2 debugger mode was observed.",
     "No write mode was observed.",
     "No rap, HTTP, r2pipe, or long-lived interactive server was observed.",
-    "No rasm2, ragg2, rahash2, or rarun2 payload was observed."
+    "No rasm2, ragg2, rahash2, or rarun2 payload was observed.",
+    "The catalog contains /text literals, but the current command reports help; the public suite uses a stable hex marker search instead."
   ]
 }

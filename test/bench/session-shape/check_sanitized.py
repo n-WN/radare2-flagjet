@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parent
 SKIP = {"build", "results", "__pycache__"}
 DENY: list[str] = []
 PATTERNS = [
-    re.compile(r"/Users/[A-Za-z0-9._-]+/"),
-    re.compile(r"/home/[A-Za-z0-9._-]+/"),
+    re.compile(r"/Users/[A-Za-z0-9._-]+(?:/|\b)"),
+    re.compile(r"/home/[A-Za-z0-9._-]+(?:/|\b)"),
+    re.compile(r"[A-Z]:[\\/]Users[\\/][^\\/\s]+(?:[\\/]|\b)", re.I),
     re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.I),
     re.compile(r"\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b", re.I),
 ]
