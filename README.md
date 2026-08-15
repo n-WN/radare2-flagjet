@@ -25,6 +25,20 @@ you to analyze, emulate, debug, modify, and disassemble any binary.
 <a href="https://www.radare.org/"><img src="doc/images/shot.png" alt="screenshot" align="center" border=0 width="600px"></a>
 </p>
 
+## Flagjet Changes
+
+This fork adds a lazy, private cache for closest-flag lookups in the selected
+flagspace. It avoids repeated scans of unrelated flags and invalidates the cache
+after relevant flag changes or moves. The public API and lookup results stay the
+same.
+
+The [sanitized session-shape benchmark](test/bench/session-shape/README.md)
+tests the cache, invalidation, session command shapes, and workflow costs. On an
+Apple arm64 host, its sparse selected-space case went from 10.47 seconds to
+0.058 seconds (about 180x), and all 79 Meson unit tests passed. Results depend on
+the host and build. The cache does not affect commands that do not select a
+flagspace.
+
 ## Installation
 
 Download the last [released](https://github.com/radareorg/radare2/releases) binaries.
